@@ -313,8 +313,8 @@
               <button @click="editing=null" class="btn btn-secondary btn-sm">Cancel</button>
             </div>
           </template>
-          <div class="table-responsive pattern-list" style="max-height: 180px;">
-            <table class="table table-dark table-sm align-middle mb-0" style="min-width: 420px;">
+          <div class="table-responsive pattern-list exclusion-pattern-list" style="max-height: 180px;">
+            <table class="table table-dark table-sm align-middle mb-0 exclusion-pattern-table">
               <tbody>
                 <template x-for="(pattern, idx) in $store.app.exclusionPatterns.split('\n').filter(p => p.trim())"
                   :key="idx">
@@ -360,7 +360,7 @@
                       <button @click="$store.app.deleteExclusionPattern(idx)"
                         class="btn btn-outline-danger btn-sm">Delete</button>
                     </td>
-                    <td class="font-monospace text-nowrap" style="min-width: 300px;">
+                    <td class="font-monospace exclusion-pattern-value">
                       <span :class="
         pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
         ? 'fw-bold pattern-match-label'
@@ -370,7 +370,7 @@
                         <i x-show="$store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])"
                           class="fas fa-circle me-2 pattern-match-dot"
                           :class="pattern.endsWith('#ud_img') ? 'pattern-match-dot-image' : ''"></i>
-                        <span x-text="pattern.split('#ud_')[0]" class="text-nowrap"></span>
+                        <span x-text="pattern.split('#ud_')[0]"></span>
                       </span>
                     </td>
                   </tr>
