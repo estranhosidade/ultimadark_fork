@@ -107,13 +107,15 @@ body.fullmode .pattern-list-editor {
 /* Hide only the settings document's outer scrollbar; keep scrolling functional. */
 html,
 body {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
 }
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
+    display: none !important;
     width: 0 !important;
+    height: 0 !important;
 }
 
 
