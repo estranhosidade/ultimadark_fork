@@ -83,7 +83,7 @@
                 </span>
               </template>
             </div>
-            <div x-show="!$store.app.sites[$store.app.activeSite].isProtected">
+            <div x-show="!$store.app.sites[$store.app.activeSite].isProtected && $store.app.isEnabled !== false">
               <span :class="`badge ${$store.app.getSiteBadge().class}`" x-text="$store.app.getSiteBadgeLabel()"></span>
             </div>
           </div>
@@ -98,7 +98,7 @@
             </div>
           </template>
           <!-- Site Match Details -->
-          <div class="mt-3">
+          <div class="mt-3" x-show="$store.app.isEnabled !== false">
             <template x-if="$store.app.getSiteBadge().text === 'INCLUDED'">
               <div>
                 <div class="fw-bold text-success">✓ UltimaDark is enabled on this site.</div>
@@ -165,17 +165,30 @@
       <div class="card bg-dark border border-info mb-4"
         x-show="!$store.app.sites[$store.app.activeSite].isProtected">
         <div class="card-body">
-          <div class="d-flex justify-content-center gap-3 mb-3">
-            <button class="btn btn-danger px-4 py-2 d-flex flex-column align-items-center" style="font-size: 1rem;"
-              @click="(() => { const site = $store.app.sites[$store.app.activeSite]; $modals.confirmExcludeSite(site, () => $store.app.excludeCurrentSite()); })()">
-              <span x-text="$store.app.excludeButtonText" class="fw-bold"></span>
-            </button>
-            <button class="btn btn-success px-4 py-2 d-flex flex-column align-items-center" style="font-size: 1rem;"
-              @click="(() => { const site = $store.app.sites[$store.app.activeSite]; $modals.confirmIncludeSite(site, () => $store.app.includeCurrentSite()); })()">
-              <span class="fw-bold">Include This Site</span>
-            </button>
+          <div class="d-flex justify-content-center mb-3">
+            <template x-if="$store.app.isEnabled === false">
+              <button x-show="$store.app.hasCurrentSiteExclusionRules()"
+                class="btn btn-outline-secondary px-4 py-2"
+                title="Remove the matching site exclusion without enabling UltimaDark globally."
+                @click="$store.app.undoCurrentSiteRules()">UNDO</button>
+            </template>
+            <template x-if="$store.app.isEnabled !== false">
+              <div class="d-flex justify-content-center">
+                <button x-show="$store.app.getSiteBadge().text === 'INCLUDED'"
+                  class="btn btn-outline-danger px-4 py-2"
+                  @click="(() => { const site = $store.app.sites[$store.app.activeSite]; $modals.confirmExcludeSite(site, () => $store.app.excludeCurrentSite()); })()">
+                  DISABLE THIS SITE
+                </button>
+                <button x-show="$store.app.getSiteBadge().text !== 'INCLUDED'"
+                  class="btn btn-outline-secondary px-4 py-2"
+                  @click="(() => { const site = $store.app.sites[$store.app.activeSite]; $modals.confirmIncludeSite(site, () => $store.app.includeCurrentSite()); })()">
+                  ENABLE THIS SITE
+                </button>
+              </div>
+            </template>
           </div>
-          <div class="small text-muted text-center mb-3">
+          <div class="small text-muted text-center mb-3"
+            x-show="$store.app.isEnabled !== false">
             If a site appears in both lists, the disabled-sites rule takes priority.
           </div>
           <details>
