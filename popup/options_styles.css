@@ -56,9 +56,7 @@ body[data-bs-theme="dark"] {
     --bs-link-color: #b3b3b3;
     --bs-link-hover-color: #e0e0e0;
 }
-.rainbow-box {
-    background: linear-gradient(90deg, #292929 0%, #383838 50%, #292929 100%);
-}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: var(--dark-bg-primary);
