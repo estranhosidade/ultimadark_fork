@@ -1102,9 +1102,13 @@ document.addEventListener("alpine:init", () => {
             const plan = this.getReviewedShortcutTogglePlan();
             if (!plan) return;
             const action = plan.excludeSite ? 'exclude' : 'include';
+            const matchingExclusions = plan.matchingExclusionPatterns || [];
+            const removeExclusions = matchingExclusions.length
+                ? `Remove matching exclusions:<br>${matchingExclusions.map(pattern => `<code>${pattern}</code>`).join('<br>')}<br><br>`
+                : '';
             const changes = plan.excludeSite
                 ? `Add exclusions:<br>${plan.patterns.map(pattern => `<code>${pattern}</code>`).join('<br>')}`
-                : `Remove matching exclusions:<br>${(plan.matchingExclusionPatterns || []).map(pattern => `<code>${pattern}</code>`).join('<br>')}<br><br>Add inclusions:<br>${plan.patterns.map(pattern => `<code>${pattern}</code>`).join('<br>')}`;
+                : `${removeExclusions}Add inclusions:<br>${plan.patterns.map(pattern => `<code>${pattern}</code>`).join('<br>')}`;
             showBS5Modal({
                 title: `${plan.excludeSite ? 'Exclude' : 'Include'} Current Site`,
                 body: `The shortcut will <strong>${action}</strong> <code>${plan.targetHost}</code>.<br><br>${changes}<br><br>Press Enter to confirm.`,
