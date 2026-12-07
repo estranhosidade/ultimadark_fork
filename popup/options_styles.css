@@ -257,6 +257,49 @@ code {
     transform: translateY(0);
 }
 
+/* Override Bootstrap's hard-coded saturated button colors with neutral states. */
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.btn-danger,
+.btn-secondary {
+    --bs-btn-color: #eeeeee;
+    --bs-btn-bg: #454545;
+    --bs-btn-border-color: #5b5b5b;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #555555;
+    --bs-btn-hover-border-color: #777777;
+    --bs-btn-focus-shadow-rgb: 170, 170, 170;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #606060;
+    --bs-btn-active-border-color: #858585;
+    --bs-btn-disabled-color: #888888;
+    --bs-btn-disabled-bg: #303030;
+    --bs-btn-disabled-border-color: #444444;
+}
+
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-outline-secondary {
+    --bs-btn-color: #bdbdbd;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: #555555;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #3e3e3e;
+    --bs-btn-hover-border-color: #777777;
+    --bs-btn-focus-shadow-rgb: 150, 150, 150;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #4a4a4a;
+    --bs-btn-active-border-color: #858585;
+    --bs-btn-disabled-color: #777777;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #444444;
+}
+
 /* Badge enhancements */
 .badge {
     font-weight: 500;
