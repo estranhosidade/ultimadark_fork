@@ -6,52 +6,52 @@
     --dark-bg-tertiary: #383838;
 
     /* Muted monochrome accents: status remains legible without bright colors. */
-    --dark-accent-red: #929292;
-    --dark-accent-green: #ababab;
-    --dark-accent-blue: #969696;
-    --dark-accent-warning: #858585;
-    --dark-accent-info: #b0b0b0;
+    --dark-accent-red: #c98789;
+    --dark-accent-green: #91b59a;
+    --dark-accent-blue: #8dafd0;
+    --dark-accent-warning: #c9a56f;
+    --dark-accent-info: #8dafd0;
     --dark-text-primary: #eeeeee;
     --dark-text-secondary: #c0c0c0;
     --dark-text-muted: #858585;
     --dark-border: #454545;
 
     /* Bootstrap component colors used throughout popup.html. */
-    --bs-primary: #969696;
-    --bs-primary-rgb: 150, 150, 150;
+    --bs-primary: #8dafd0;
+    --bs-primary-rgb: 141, 175, 208;
     --bs-secondary: #777777;
     --bs-secondary-rgb: 119, 119, 119;
-    --bs-success: #a5a5a5;
-    --bs-success-rgb: 165, 165, 165;
-    --bs-info: #aaaaaa;
-    --bs-info-rgb: 170, 170, 170;
-    --bs-warning: #858585;
-    --bs-warning-rgb: 133, 133, 133;
-    --bs-danger: #909090;
-    --bs-danger-rgb: 144, 144, 144;
-    --bs-link-color: #b3b3b3;
-    --bs-link-hover-color: #e0e0e0;
+    --bs-success: #91b59a;
+    --bs-success-rgb: 145, 181, 154;
+    --bs-info: #8dafd0;
+    --bs-info-rgb: 141, 175, 208;
+    --bs-warning: #c9a56f;
+    --bs-warning-rgb: 201, 165, 111;
+    --bs-danger: #c98789;
+    --bs-danger-rgb: 201, 135, 137;
+    --bs-link-color: #8dafd0;
+    --bs-link-hover-color: #8dafd0;
 }
 
 /* Bootstrap's dark theme defines separate bright emphasis colors. */
 body[data-bs-theme="dark"] {
-    --bs-primary-text-emphasis: #c0c0c0;
-    --bs-success-text-emphasis: #c8c8c8;
-    --bs-info-text-emphasis: #c5c5c5;
-    --bs-warning-text-emphasis: #aaaaaa;
-    --bs-danger-text-emphasis: #aaaaaa;
+    --bs-primary-text-emphasis: #8dafd0;
+    --bs-success-text-emphasis: #91b59a;
+    --bs-info-text-emphasis: #8dafd0;
+    --bs-warning-text-emphasis: #c9a56f;
+    --bs-danger-text-emphasis: #c98789;
 
     --bs-primary-bg-subtle: #292929;
-    --bs-success-bg-subtle: #292929;
-    --bs-info-bg-subtle: #292929;
-    --bs-warning-bg-subtle: #292929;
-    --bs-danger-bg-subtle: #292929;
+    --bs-success-bg-subtle: rgba(145, 181, 154, 0.10);
+    --bs-info-bg-subtle: rgba(141, 175, 208, 0.10);
+    --bs-warning-bg-subtle: rgba(201, 165, 111, 0.10);
+    --bs-danger-bg-subtle: rgba(201, 135, 137, 0.10);
 
     --bs-primary-border-subtle: #505050;
-    --bs-success-border-subtle: #505050;
-    --bs-info-border-subtle: #505050;
-    --bs-warning-border-subtle: #505050;
-    --bs-danger-border-subtle: #505050;
+    --bs-success-border-subtle: rgba(145, 181, 154, 0.42);
+    --bs-info-border-subtle: rgba(141, 175, 208, 0.42);
+    --bs-warning-border-subtle: rgba(201, 165, 111, 0.42);
+    --bs-danger-border-subtle: rgba(201, 135, 137, 0.42);
 
     --bs-link-color: #b3b3b3;
     --bs-link-hover-color: #e0e0e0;
@@ -706,3 +706,275 @@ pre,
     font-size: 12px !important;
 }
 
+
+
+/* ------------------------------------------------------------
+   Restrained semantic palette
+   Blue = information, green = enabled, amber = partial, rose = excluded.
+   Neutral greys remain the foundation; color is reserved for meaning.
+   ------------------------------------------------------------ */
+
+.btn-primary,
+.btn-info {
+    --bs-btn-color: var(--dark-accent-blue);
+    --bs-btn-bg: rgba(141, 175, 208, 0.14);
+    --bs-btn-border-color: rgba(141, 175, 208, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-blue);
+    --bs-btn-hover-bg: rgba(141, 175, 208, 0.22);
+    --bs-btn-hover-border-color: var(--dark-accent-blue);
+    --bs-btn-focus-shadow-rgb: 141, 175, 208;
+    --bs-btn-active-color: var(--dark-accent-blue);
+    --bs-btn-active-bg: rgba(141, 175, 208, 0.26);
+    --bs-btn-active-border-color: var(--dark-accent-blue);
+}
+
+.btn-success {
+    --bs-btn-color: var(--dark-accent-green);
+    --bs-btn-bg: rgba(145, 181, 154, 0.14);
+    --bs-btn-border-color: rgba(145, 181, 154, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-green);
+    --bs-btn-hover-bg: rgba(145, 181, 154, 0.22);
+    --bs-btn-hover-border-color: var(--dark-accent-green);
+    --bs-btn-focus-shadow-rgb: 145, 181, 154;
+    --bs-btn-active-color: var(--dark-accent-green);
+    --bs-btn-active-bg: rgba(145, 181, 154, 0.26);
+    --bs-btn-active-border-color: var(--dark-accent-green);
+}
+
+.btn-warning {
+    --bs-btn-color: var(--dark-accent-warning);
+    --bs-btn-bg: rgba(201, 165, 111, 0.14);
+    --bs-btn-border-color: rgba(201, 165, 111, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-warning);
+    --bs-btn-hover-bg: rgba(201, 165, 111, 0.22);
+    --bs-btn-hover-border-color: var(--dark-accent-warning);
+    --bs-btn-focus-shadow-rgb: 201, 165, 111;
+    --bs-btn-active-color: var(--dark-accent-warning);
+    --bs-btn-active-bg: rgba(201, 165, 111, 0.26);
+    --bs-btn-active-border-color: var(--dark-accent-warning);
+}
+
+.btn-danger {
+    --bs-btn-color: var(--dark-accent-red);
+    --bs-btn-bg: rgba(201, 135, 137, 0.14);
+    --bs-btn-border-color: rgba(201, 135, 137, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-red);
+    --bs-btn-hover-bg: rgba(201, 135, 137, 0.22);
+    --bs-btn-hover-border-color: var(--dark-accent-red);
+    --bs-btn-focus-shadow-rgb: 201, 135, 137;
+    --bs-btn-active-color: var(--dark-accent-red);
+    --bs-btn-active-bg: rgba(201, 135, 137, 0.26);
+    --bs-btn-active-border-color: var(--dark-accent-red);
+}
+
+.btn-outline-primary,
+.btn-outline-info,
+.btn-outline-success,
+.btn-outline-warning,
+.btn-outline-danger {
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: rgba(141, 175, 208, 0.10);
+}
+
+.btn-outline-primary,
+.btn-outline-info {
+    --bs-btn-color: var(--dark-accent-blue);
+    --bs-btn-border-color: rgba(141, 175, 208, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-blue);
+    --bs-btn-hover-border-color: var(--dark-accent-blue);
+    --bs-btn-focus-shadow-rgb: 141, 175, 208;
+    --bs-btn-active-color: var(--dark-accent-blue);
+    --bs-btn-active-border-color: var(--dark-accent-blue);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--dark-accent-green);
+    --bs-btn-border-color: rgba(145, 181, 154, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-green);
+    --bs-btn-hover-bg: rgba(145, 181, 154, 0.12);
+    --bs-btn-hover-border-color: var(--dark-accent-green);
+    --bs-btn-focus-shadow-rgb: 145, 181, 154;
+    --bs-btn-active-color: var(--dark-accent-green);
+    --bs-btn-active-bg: rgba(145, 181, 154, 0.16);
+    --bs-btn-active-border-color: var(--dark-accent-green);
+}
+
+.btn-outline-warning {
+    --bs-btn-color: var(--dark-accent-warning);
+    --bs-btn-border-color: rgba(201, 165, 111, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-warning);
+    --bs-btn-hover-bg: rgba(201, 165, 111, 0.12);
+    --bs-btn-hover-border-color: var(--dark-accent-warning);
+    --bs-btn-focus-shadow-rgb: 201, 165, 111;
+    --bs-btn-active-color: var(--dark-accent-warning);
+    --bs-btn-active-bg: rgba(201, 165, 111, 0.16);
+    --bs-btn-active-border-color: var(--dark-accent-warning);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--dark-accent-red);
+    --bs-btn-border-color: rgba(201, 135, 137, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-red);
+    --bs-btn-hover-bg: rgba(201, 135, 137, 0.12);
+    --bs-btn-hover-border-color: var(--dark-accent-red);
+    --bs-btn-focus-shadow-rgb: 201, 135, 137;
+    --bs-btn-active-color: var(--dark-accent-red);
+    --bs-btn-active-bg: rgba(201, 135, 137, 0.16);
+    --bs-btn-active-border-color: var(--dark-accent-red);
+}
+
+/* Keep the same four semantic tones in the resource-type toolbar. */
+.pattern-list .btn-info,
+.pattern-list .btn-primary,
+.pattern-list .btn-outline-info,
+.pattern-list .btn-outline-primary,
+.resource-type-buttons .btn-info,
+.resource-type-buttons .btn-primary {
+    color: var(--dark-accent-blue);
+    background-color: rgba(141, 175, 208, 0.12);
+    border-color: rgba(141, 175, 208, 0.50);
+}
+
+.pattern-list .btn-warning,
+.pattern-list .btn-outline-warning,
+.resource-type-buttons .btn-warning {
+    color: var(--dark-accent-warning);
+    background-color: rgba(201, 165, 111, 0.12);
+    border-color: rgba(201, 165, 111, 0.50);
+}
+
+.pattern-list .btn-success,
+.pattern-list .btn-outline-success,
+.resource-type-buttons .btn-success {
+    color: var(--dark-accent-green);
+    background-color: rgba(145, 181, 154, 0.12);
+    border-color: rgba(145, 181, 154, 0.50);
+}
+
+.pattern-list .btn-danger,
+.pattern-list .btn-outline-danger {
+    color: var(--dark-accent-red);
+    background-color: rgba(201, 135, 137, 0.10);
+    border-color: rgba(201, 135, 137, 0.50);
+}
+
+.resource-type-buttons .btn {
+    min-width: 29px;
+    padding: 0.2rem 0.36rem;
+}
+
+.pattern-row-image-match > td {
+    background: rgba(201, 165, 111, 0.07) !important;
+}
+.pattern-row-image-match > td:first-child {
+    border-left-color: var(--dark-accent-warning) !important;
+}
+.pattern-row-match > td {
+    background: rgba(201, 135, 137, 0.07) !important;
+}
+.pattern-row-match > td:first-child {
+    border-left-color: var(--dark-accent-red) !important;
+}
+.pattern-match-dot { color: var(--dark-accent-red); }
+.pattern-match-dot-image { color: var(--dark-accent-warning); }
+.pattern-match-label { color: var(--dark-accent-red); }
+
+.pattern-match-indicator.active { background-color: var(--dark-accent-green); }
+.pattern-match-indicator.partial { background-color: var(--dark-accent-warning); }
+.pattern-match-indicator.excluded { background-color: var(--dark-accent-red); }
+
+.gradient-bg-success {
+    background: linear-gradient(135deg, rgba(145, 181, 154, 0.12), rgba(145, 181, 154, 0.035));
+    border-left-color: var(--dark-accent-green);
+}
+.gradient-bg-warning {
+    background: linear-gradient(135deg, rgba(201, 165, 111, 0.12), rgba(201, 165, 111, 0.035));
+    border-left-color: var(--dark-accent-warning);
+}
+.gradient-bg-danger {
+    background: linear-gradient(135deg, rgba(201, 135, 137, 0.12), rgba(201, 135, 137, 0.035));
+    border-left-color: var(--dark-accent-red);
+}
+
+.alert-warning {
+    background-color: rgba(201, 165, 111, 0.09);
+    border-color: rgba(201, 165, 111, 0.30);
+    color: var(--dark-accent-warning);
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline-color: var(--dark-accent-blue);
+    border-color: var(--dark-accent-blue);
+    box-shadow: 0 0 0 0.18rem rgba(141, 175, 208, 0.14);
+}
+
+a,
+a:hover,
+a:focus-visible {
+    color: var(--dark-accent-blue);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--dark-accent-blue);
+    border-bottom-color: var(--dark-accent-blue);
+}
+
+.is-invalid,
+.invalid-feedback { color: var(--dark-accent-red); }
+.is-invalid { border-color: var(--dark-accent-red); }
+.is-valid,
+.valid-feedback { color: var(--dark-accent-green); }
+.is-valid { border-color: var(--dark-accent-green); }
+
+::selection {
+    background-color: rgba(141, 175, 208, 0.30);
+    color: var(--dark-text-primary);
+}
+
+/* The four promoted actions intentionally share the blue information accent. */
+.promoted-links .btn-outline-info {
+    --bs-btn-color: var(--dark-accent-blue);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: rgba(141, 175, 208, 0.58);
+    --bs-btn-hover-color: var(--dark-accent-blue);
+    --bs-btn-hover-bg: rgba(141, 175, 208, 0.12);
+    --bs-btn-hover-border-color: var(--dark-accent-blue);
+    --bs-btn-focus-shadow-rgb: 141, 175, 208;
+    --bs-btn-active-color: var(--dark-accent-blue);
+    --bs-btn-active-bg: rgba(141, 175, 208, 0.16);
+    --bs-btn-active-border-color: var(--dark-accent-blue);
+}
+
+/* Fit the disabled-pattern table to the popup instead of showing a horizontal bar. */
+.exclusion-pattern-list {
+    max-width: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto;
+}
+
+.exclusion-pattern-table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+.exclusion-pattern-table > tbody > tr > td:first-child {
+    width: 58%;
+    white-space: nowrap;
+}
+
+.exclusion-pattern-table > tbody > tr > td:last-child {
+    width: 42%;
+    min-width: 0;
+}
+
+.exclusion-pattern-value {
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
