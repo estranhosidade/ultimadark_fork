@@ -397,7 +397,7 @@
               @click="$store.app.embedsInheritanceBehavior = false; $store.app.saveSettings();">DISABLED</button>
           </div>
         </div>
-        <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+        <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
           When enabled, embedded content will follow the same exclusion rules as the parent site.
           This relies on a XMLHttpRequest trick that may not work in 20 years, but i did not found anything better.
         </div>
@@ -681,7 +681,7 @@
                 @click="$store.app.openShortcutSettings()">Firefox shortcuts</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Change the shortcut here if it conflicts with another application or extension. Use Firefox shortcut syntax,
             such as <code>Alt+Shift+U</code>. Pressing it repeatedly alternates the current site between excluded and
             included.
@@ -700,7 +700,7 @@
                 @click="$store.app.headlessShortcutToggleEnabled = true; $store.app.saveSettings();">APPLY INSTANTLY</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Ask first is the default and shows the exact patterns before applying them; press Enter to confirm.
             Apply instantly changes the site immediately without opening a confirmation.
           </div>
@@ -723,11 +723,11 @@
                 @click="$store.app.imageEditionEnabled = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Darkens interface images while trying to preserve photos and artwork. Some images may be classified
             incorrectly.
           </div>
-          <div class="form-text mt-1 text-warning" x-show="$store.app.isEnabled === 'auto'">
+          <div class="form-text mt-1 text-secondary" x-show="$store.app.isEnabled === 'auto'">
             In live Follow System mode (Firefox 120+), raster images are left unchanged so their pixels do not get
             stuck dark after a theme switch. CSS colors adapt automatically; SVG colors adapt when Image processing is enabled.
           </div>
@@ -746,7 +746,7 @@
                 @click="$store.app.serviceWorkersEnabled = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Enabled leaves website service workers available. Disable only if UltimaDark fails on a
             service-worker-based site: the legacy workaround unregisters and hides service workers where UltimaDark
             runs. This may disrupt offline features, notifications, or background updates. Reload affected tabs after
@@ -769,7 +769,7 @@
                 @click="$store.app.pooledWorkersEnabled = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Keeps a set of image processors ready between images, avoiding repeated startup work for faster processing.
             Disable it to start a fresh processor for each image, which may help with compatibility problems.
           </div>
@@ -792,7 +792,7 @@
                 @click="$store.app.imageDecisionLogic = 'pooledBench'; $store.app.saveSettings();">Compare methods</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Choose between fast rule-based classification and AI detection.
           </div>
         </div>
@@ -811,7 +811,7 @@
                 @click="$store.app.autoRefreshOnToggle = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Reload the current tab so site-state changes take effect immediately.
           </div>
         </div>
@@ -829,7 +829,7 @@
                 @click="$store.app.autoRefreshOnAnySettingChange = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Reload after every settings change. This can cause frequent page reloads.
           </div>
         </div>
@@ -860,7 +860,7 @@
                 @click="if ($store.app.syncSettingsEnabled) $store.app.toggleSyncSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Sync your UltimaDark settings (sliders, toggles) across all devices signed into Firefox Sync.
           </div>
         </div>
@@ -878,7 +878,7 @@
                 @click="if ($store.app.syncListsEnabled) $store.app.toggleSyncLists();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Sync your website exclusion and inclusion lists across devices. Lists are merged (combined and deduplicated) when first enabled.
           </div>
         </div>
@@ -972,7 +972,7 @@
                 @click="$store.app.cacheEnabled = false; $store.app.saveSettings();">DISABLED</button>
             </div>
           </div>
-          <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+          <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
             Reuses previous results when UltimaDark interprets CSS colors. This older optimization is now considered
             unnecessary and is planned for removal.
             <a href="https://github.com/ThomazPom/Moz-Ext-UltimaDark/issues/176" target="_blank"
@@ -1000,7 +1000,7 @@
               @click="$store.app.foregroundBordersEnabled = false; $store.app.saveSettings();">DISABLED</button>
           </div>
         </div>
-        <div class="form-text mt-1" style="margin-left: 8px; color: #b5d6f8; font-size: 13px;">
+        <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
           Transforms border colors like foreground text for clearer division lines and a stronger outline effect. It is
           a good companion to OLED mode, where brighter borders can preserve visual separation against pure-black
           backgrounds.
