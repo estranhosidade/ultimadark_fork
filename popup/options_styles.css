@@ -599,6 +599,24 @@ a:hover {
 }
 
 
+
+/* Promoted links: transparent buttons with one subdued blue-grey accent. */
+.promoted-links .btn-outline-info {
+    --bs-btn-color: #a9bfd3;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: #70879b;
+    --bs-btn-hover-color: #d5e2ed;
+    --bs-btn-hover-bg: rgba(112, 135, 155, 0.12);
+    --bs-btn-hover-border-color: #a9bfd3;
+    --bs-btn-focus-shadow-rgb: 112, 135, 155;
+    --bs-btn-active-color: #e2ebf2;
+    --bs-btn-active-bg: rgba(112, 135, 155, 0.18);
+    --bs-btn-active-border-color: #a9bfd3;
+    --bs-btn-disabled-color: #777777;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #444444;
+}
+
 /* ------------------------------------------------------------
    Typography normalization
    One compact type scale and restrained weights across all tabs.
