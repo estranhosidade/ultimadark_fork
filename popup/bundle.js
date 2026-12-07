@@ -23289,33 +23289,33 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
       },
       getSiteBadge: function() {
         const site = this.sites[this.activeSite];
-        const exclusionMatches = site.exclusionMatches;
-        const inclusionMatches = site.inclusionMatches;
+        const exclusionMatches = new Set(site?.exclusionMatches || []);
+        const inclusionMatches = site?.inclusionMatches || [];
         const patterns = this.exclusionPatterns.split("\n").filter((p) => p.trim());
-        const imgExclusions = patterns.filter((p) => p.endsWith("#ud_img") && exclusionMatches.includes(p.split("#ud_")[0]));
-        const cssExclusions = patterns.filter((p) => p.endsWith("#ud_css") && exclusionMatches.includes(p.split("#ud_")[0]));
-        const imgrExclusions = patterns.filter((p) => p.endsWith("#ud_imgr") && exclusionMatches.includes(p.split("#ud_")[0]));
-        const resExclusions = patterns.filter((p) => p.endsWith("#ud_res") && exclusionMatches.includes(p.split("#ud_")[0]));
-        const allExclusions = patterns.filter((p) => (!p.includes("#ud_") || p.endsWith("#ud_all")) && exclusionMatches.includes(p.split("#ud_")[0]));
+        const matchedPatterns = patterns.filter((pattern) => exclusionMatches.has(pattern.split("#ud_")[0]));
+        const flags = new Set(matchedPatterns.map((pattern) => {
+          const marker = pattern.indexOf("#ud_");
+          return marker < 0 ? "all" : pattern.slice(marker + 4) || "all";
+        }));
         let processedBageValue = { text: "DEFAULT", class: "bg-secondary", title: "Default behavior." };
-        if (allExclusions.length > 0) {
+        if (flags.has("all")) {
           processedBageValue = { text: "EXCLUDED", class: "bg-danger", title: "This site is fully excluded." };
-        } else if (exclusionMatches.length > 0 && imgExclusions.length === exclusionMatches.length) {
+        } else if (flags.size === 1 && flags.has("img")) {
           processedBageValue = { text: "PARTIAL (Images Only)", class: "bg-warning text-dark", title: "This site is not fully excluded, but images are." };
-        } else if (exclusionMatches.length > 0 && cssExclusions.length === exclusionMatches.length) {
+        } else if (flags.size === 1 && flags.has("css")) {
           processedBageValue = { text: "PARTIAL (CSS Only)", class: "bg-warning text-dark", title: "This site is not fully excluded, but CSS is." };
-        } else if (exclusionMatches.length > 0 && imgrExclusions.length === exclusionMatches.length) {
+        } else if (flags.size === 1 && flags.has("imgr")) {
           processedBageValue = { text: "PARTIAL (Image Resource Only)", class: "bg-warning text-dark", title: "This site is not fully excluded, but image resources are." };
-        } else if (exclusionMatches.length > 0 && resExclusions.length === exclusionMatches.length) {
+        } else if (flags.size === 1 && flags.has("res")) {
           processedBageValue = { text: "PARTIAL (Resources Only)", class: "bg-warning text-dark", title: "This site is not fully excluded, but resources (CSS, JS, images) are." };
-        } else if (exclusionMatches.length > 0) {
+        } else if (flags.size > 0) {
           processedBageValue = { text: "PARTIAL", class: "bg-warning text-dark", title: "This site is partially excluded (mixed resources)." };
-        } else if (exclusionMatches.length === 0 && inclusionMatches.length > 0) {
+        } else if (inclusionMatches.length > 0) {
           processedBageValue = { text: "INCLUDED", class: "bg-success", title: "This site is included." };
         }
         if (this._lastSiteBadge != processedBageValue.text) {
-          console.log("Site badge changed:", this._lastSiteBadge, "->", processedBageValue.text, inclusionMatches, exclusionMatches);
-          this.activate_hooks("badge_change", { prevBadge: this._lastSiteBadge, newBadge: processedBageValue.text, site: this.sites[this.activeSite] });
+          console.log("Site badge changed:", this._lastSiteBadge, "->", processedBageValue.text, inclusionMatches, site?.exclusionMatches || []);
+          this.activate_hooks("badge_change", { prevBadge: this._lastSiteBadge, newBadge: processedBageValue.text, site });
         }
         this._lastSiteBadge = processedBageValue.text;
         return processedBageValue;
@@ -23338,11 +23338,45 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         if (this.currentSite()?.isProtected) {
           return "border-warning bg-warning bg-opacity-10";
         }
+        if (this.isEnabled === false) return "border-secondary";
         const status = this.getSiteBadge().text;
         if (status === "INCLUDED") return "border-success bg-success bg-opacity-10";
         if (status === "EXCLUDED") return "border-danger bg-danger bg-opacity-10";
         if (status.startsWith("PARTIAL")) return "border-warning bg-warning bg-opacity-10";
         return "border-secondary";
+      },
+      hasCurrentSiteExclusionRules() {
+        const site = this.currentSite();
+        if (!site?.exclusionMatches?.length) return false;
+        const matchedBases = new Set(site.exclusionMatches);
+        return this.exclusionPatterns.split("\n").some((pattern) => pattern.trim() && matchedBases.has(pattern.split("#ud_")[0]));
+      },
+      undoCurrentSiteRules() {
+        const site = this.currentSite();
+        if (!site?.host || !this.hasCurrentSiteExclusionRules()) return;
+        const exclusions = this.exclusionPatterns.split("\n").filter((pattern) => pattern.trim());
+        const matchedBases = new Set(site.exclusionMatches || []);
+        const matchingPatterns = exclusions.filter((pattern) => matchedBases.has(pattern.split("#ud_")[0]));
+        if (!matchingPatterns.length) return;
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[char]);
+        const patternList = matchingPatterns.map((pattern) => `<code>${escapeHtml(pattern)}</code>`).join("<br>");
+        showBS5Modal({
+          title: "Undo site exclusion",
+          body: `Remove the matching exclusion rule(s) for <strong>${escapeHtml(site.host)}</strong>?<br><br>${patternList}<br><br>This only removes the site rule. UltimaDark will remain disabled globally.`,
+          okText: "Undo",
+          okClass: "btn-secondary",
+          cancelText: "Keep Rules",
+          showCancel: true,
+          onOk: async () => {
+            const removalSet = new Set(matchingPatterns);
+            this.exclusionPatterns = exclusions.filter((pattern) => !removalSet.has(pattern)).join("\n");
+            await this.debouncedSaveSettings();
+            await this.recomputeCurrentSiteMatches();
+            await this.autoRefreshIfEnabled("toggle");
+          }
+        });
       },
       // Hook system methods
       // Add a hook to a named hook group
@@ -24028,15 +24062,17 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         const target = this.getShortcutToggleTarget();
         if (!site || !target) return null;
         const exclusions = this.exclusionPatterns.split("\n").filter((pattern) => pattern.trim());
-        const matchingSet = new Set(site.exclusionMatches);
-        const matchingFullExclusions = exclusions.filter((pattern) => {
-          const [base, flag] = pattern.split("#ud_");
-          return matchingSet.has(base) && (!flag || flag === "all");
-        });
+        const inclusions = this.inclusionPatterns.split("\n").filter((pattern) => pattern.trim());
+        const exclusionBases = new Set(site.exclusionMatches || []);
+        const inclusionBases = new Set(site.inclusionMatches || []);
+        const matchingExclusionPatterns = exclusions.filter((pattern) => exclusionBases.has(pattern.split("#ud_")[0]));
+        const matchingInclusionPatterns = inclusions.filter((pattern) => inclusionBases.has(pattern.split("#ud_")[0]));
+        const currentlyIncluded = matchingExclusionPatterns.length === 0 && matchingInclusionPatterns.length > 0;
         return {
           ...target,
-          excludeSite: matchingFullExclusions.length === 0,
-          matchingFullExclusions
+          excludeSite: currentlyIncluded,
+          matchingExclusionPatterns,
+          matchingInclusionPatterns
         };
       },
       async applyReviewedShortcutToggle(plan) {
@@ -24049,7 +24085,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
           }
           this.exclusionPatterns = exclusions.join("\n");
         } else {
-          const removalSet = new Set(plan.matchingFullExclusions);
+          const removalSet = new Set(plan.matchingExclusionPatterns || []);
           exclusions = exclusions.filter((pattern) => !removalSet.has(pattern));
           for (const pattern of plan.patterns) {
             if (!inclusions.includes(pattern)) inclusions.push(pattern);
@@ -24065,7 +24101,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         const plan = this.getReviewedShortcutTogglePlan();
         if (!plan) return;
         const action = plan.excludeSite ? "exclude" : "include";
-        const changes = plan.excludeSite ? `Add exclusions:<br>${plan.patterns.map((pattern) => `<code>${pattern}</code>`).join("<br>")}` : `Remove matching exclusions:<br>${plan.matchingFullExclusions.map((pattern) => `<code>${pattern}</code>`).join("<br>")}<br><br>Add inclusions:<br>${plan.patterns.map((pattern) => `<code>${pattern}</code>`).join("<br>")}`;
+        const changes = plan.excludeSite ? `Add exclusions:<br>${plan.patterns.map((pattern) => `<code>${pattern}</code>`).join("<br>")}` : `Remove matching exclusions:<br>${(plan.matchingExclusionPatterns || []).map((pattern) => `<code>${pattern}</code>`).join("<br>")}<br><br>Add inclusions:<br>${plan.patterns.map((pattern) => `<code>${pattern}</code>`).join("<br>")}`;
         showBS5Modal({
           title: `${plan.excludeSite ? "Exclude" : "Include"} Current Site`,
           body: `The shortcut will <strong>${action}</strong> <code>${plan.targetHost}</code>.<br><br>${changes}<br><br>Press Enter to confirm.`,
