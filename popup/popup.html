@@ -411,8 +411,9 @@
           </div>
         </div>
         <div class="form-text mt-1" style="margin-left: 8px; color: #adadad; font-size: 13px;">
-          When enabled, embedded content will follow the same exclusion rules as the parent site.
-          This relies on a XMLHttpRequest trick that may not work in 20 years, but i did not found anything better.
+          When enabled, embedded pages inherit the parent's eligibility. This also covers cross-origin frames hosted
+          on a different domain. When disabled, each frame is treated as an independent site and may still be processed
+          if its own URL matches your inclusion patterns.
         </div>
       </div>
       <br>
