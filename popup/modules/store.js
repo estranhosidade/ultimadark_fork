@@ -187,41 +187,67 @@ document.addEventListener("alpine:init", () => {
             return 'border-secondary';
         },
 
-        hasCurrentSiteExclusionRules() {
+        getCurrentSiteUndoPlan() {
             const site = this.currentSite();
-            if (!site?.exclusionMatches?.length) return false;
-            const matchedBases = new Set(site.exclusionMatches);
-            return this.exclusionPatterns.split('\n').some(pattern =>
-                pattern.trim() && matchedBases.has(pattern.split('#ud_')[0])
+            if (!site?.host) return { matchingExclusionPatterns: [], matchingInclusionPatterns: [] };
+
+            const exclusionBases = new Set(site.exclusionMatches || []);
+            const inclusionBases = new Set(site.inclusionMatches || []);
+            const exclusions = this.exclusionPatterns.split('\n').filter(pattern => pattern.trim());
+            const inclusions = this.inclusionPatterns.split('\n').filter(pattern => pattern.trim());
+
+            const matchingExclusionPatterns = exclusions.filter(pattern =>
+                exclusionBases.has(pattern.split('#ud_')[0])
             );
+
+            // Only treat the exact host patterns generated for this site as an undoable
+            // inclusion. Never remove global matches such as *://*/* or <all_urls>.
+            const targetPatterns = new Set(this.getShortcutToggleTarget()?.patterns || []);
+            const matchingInclusionPatterns = inclusions.filter(pattern =>
+                targetPatterns.has(pattern) && inclusionBases.has(pattern.split('#ud_')[0])
+            );
+
+            return { matchingExclusionPatterns, matchingInclusionPatterns };
+        },
+
+        hasCurrentSiteRulesToUndo() {
+            const plan = this.getCurrentSiteUndoPlan();
+            return plan.matchingExclusionPatterns.length > 0 || plan.matchingInclusionPatterns.length > 0;
         },
 
         undoCurrentSiteRules() {
             const site = this.currentSite();
-            if (!site?.host || !this.hasCurrentSiteExclusionRules()) return;
+            if (!site?.host) return;
 
-            const exclusions = this.exclusionPatterns.split('\n').filter(pattern => pattern.trim());
-            const matchedBases = new Set(site.exclusionMatches || []);
-            const matchingPatterns = exclusions.filter(pattern =>
-                matchedBases.has(pattern.split('#ud_')[0])
-            );
-            if (!matchingPatterns.length) return;
+            const plan = this.getCurrentSiteUndoPlan();
+            const { matchingExclusionPatterns, matchingInclusionPatterns } = plan;
+            if (!matchingExclusionPatterns.length && !matchingInclusionPatterns.length) return;
 
             const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             })[char]);
-            const patternList = matchingPatterns.map(pattern => `<code>${escapeHtml(pattern)}</code>`).join('<br>');
+            const sections = [];
+            if (matchingExclusionPatterns.length) {
+                sections.push(`Matching exclusion rules:<br>${matchingExclusionPatterns.map(pattern => `<code>${escapeHtml(pattern)}</code>`).join('<br>')}`);
+            }
+            if (matchingInclusionPatterns.length) {
+                sections.push(`Matching site-specific inclusion rules:<br>${matchingInclusionPatterns.map(pattern => `<code>${escapeHtml(pattern)}</code>`).join('<br>')}`);
+            }
 
             showBS5Modal({
-                title: 'Undo site exclusion',
-                body: `Remove the matching exclusion rule(s) for <strong>${escapeHtml(site.host)}</strong>?<br><br>${patternList}<br><br>This only removes the site rule. UltimaDark will remain disabled globally.`,
+                title: 'Undo site rules',
+                body: `Remove the matching site-specific rules for <strong>${escapeHtml(site.host)}</strong>?<br><br>${sections.join('<br><br>')}<br><br>This only clears the site rules. UltimaDark will remain disabled globally.`,
                 okText: 'Undo',
                 okClass: 'btn-secondary',
                 cancelText: 'Keep Rules',
                 showCancel: true,
                 onOk: async () => {
-                    const removalSet = new Set(matchingPatterns);
-                    this.exclusionPatterns = exclusions.filter(pattern => !removalSet.has(pattern)).join('\n');
+                    const exclusionRemovalSet = new Set(matchingExclusionPatterns);
+                    const inclusionRemovalSet = new Set(matchingInclusionPatterns);
+                    this.exclusionPatterns = this.exclusionPatterns.split('\n')
+                        .filter(pattern => pattern.trim() && !exclusionRemovalSet.has(pattern)).join('\n');
+                    this.inclusionPatterns = this.inclusionPatterns.split('\n')
+                        .filter(pattern => pattern.trim() && !inclusionRemovalSet.has(pattern)).join('\n');
                     await this.debouncedSaveSettings();
                     await this.recomputeCurrentSiteMatches();
                     await this.autoRefreshIfEnabled('toggle');
