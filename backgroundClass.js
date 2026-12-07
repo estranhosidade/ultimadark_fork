@@ -702,20 +702,31 @@ class uDarkExtended extends uDarkExtendedContentScript {
     const targetPatterns = [`*://${targetHost}/*`, `*://*.${targetHost}/*`];
     const exclusions = uDark.userSettings.exclusionPatterns.split("\n").filter(pattern => pattern.trim());
     const inclusions = uDark.userSettings.inclusionPatterns.split("\n").filter(pattern => pattern.trim());
-    const fullExclusionBases = exclusions
-      .filter(pattern => {
-        const flag = pattern.split("#ud_")[1];
-        return !flag || flag === "all";
-      })
-      .map(pattern => pattern.split("#ud_")[0]);
-    const matchingExclusions = await uDark.findMatchingTabPatterns(tab, fullExclusionBases);
 
-    if (matchingExclusions.length) {
-      const matchingSet = new Set(matchingExclusions);
-      const nextExclusions = exclusions.filter(pattern => {
-        const [base, flag] = pattern.split("#ud_");
-        return !matchingSet.has(base) || (flag && flag !== "all");
+    // Resolve all matching exclusion types, not only full-site exclusions.
+    // A matching exclusion always takes priority over an inclusion.
+    const exclusionBases = exclusions.map(pattern => pattern.split("#ud_")[0]);
+    const inclusionBases = inclusions.map(pattern => pattern.split("#ud_")[0]);
+    const matchingExclusionBases = await uDark.findMatchingTabPatterns(tab, exclusionBases);
+    const matchingInclusionBases = await uDark.findMatchingTabPatterns(tab, inclusionBases);
+    const matchingExclusionSet = new Set(matchingExclusionBases);
+    const currentlyIncluded = matchingExclusionSet.size === 0 && matchingInclusionBases.length > 0;
+
+    if (currentlyIncluded) {
+      // Currently enabled: add a full exclusion to turn it off.
+      for (const pattern of targetPatterns) {
+        if (!exclusions.includes(pattern)) exclusions.push(pattern);
+      }
+      await uDark.persistShortcutToggleLists({
+        exclusionPatterns: exclusions.join("\n"),
       });
+      uDark.success("Shortcut excluded current site", targetHost);
+    } else {
+      // Currently off, partially excluded, or default-off: remove every matching
+      // exclusion (including #ud_img/#ud_css/#ud_imgr/#ud_res) and enable the site.
+      const nextExclusions = exclusions.filter(pattern =>
+        !matchingExclusionSet.has(pattern.split("#ud_")[0])
+      );
       for (const pattern of targetPatterns) {
         if (!inclusions.includes(pattern)) inclusions.push(pattern);
       }
@@ -724,14 +735,6 @@ class uDarkExtended extends uDarkExtendedContentScript {
         inclusionPatterns: inclusions.join("\n"),
       });
       uDark.success("Shortcut included current site", targetHost);
-    } else {
-      for (const pattern of targetPatterns) {
-        if (!exclusions.includes(pattern)) exclusions.push(pattern);
-      }
-      await uDark.persistShortcutToggleLists({
-        exclusionPatterns: exclusions.join("\n"),
-      });
-      uDark.success("Shortcut excluded current site", targetHost);
     }
 
     if (uDark.userSettings.autoRefreshOnToggle) {
