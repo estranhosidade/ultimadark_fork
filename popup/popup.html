@@ -163,11 +163,11 @@
       </div>
       <!-- Zone 3: Proposed Patterns, Quick Actions, Precision -->
       <div class="card bg-dark border border-info mb-4"
-        x-show="!$store.app.sites[$store.app.activeSite].isProtected && ($store.app.isEnabled !== false || $store.app.hasCurrentSiteExclusionRules())">
+        x-show="!$store.app.sites[$store.app.activeSite].isProtected && ($store.app.isEnabled !== false || $store.app.hasCurrentSiteRulesToUndo())">
         <div class="card-body">
           <div class="d-flex justify-content-center mb-3">
             <template x-if="$store.app.isEnabled === false">
-              <button x-show="$store.app.hasCurrentSiteExclusionRules()"
+              <button x-show="$store.app.hasCurrentSiteRulesToUndo()"
                 class="btn btn-outline-secondary px-4 py-2"
                 title="Remove the matching site exclusion without enabling UltimaDark globally."
                 @click="$store.app.undoCurrentSiteRules()">UNDO</button>
