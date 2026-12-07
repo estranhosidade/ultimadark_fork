@@ -322,7 +322,7 @@
                 'pattern-row-image-match': pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0]),
                 'pattern-row-match': !pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
               }">
-                    <td class="ps-1 pe-1" style="width:1%; white-space:nowrap;">
+                    <td class="ps-1 pe-1" style="width:58%; white-space:nowrap;">
                       <div class="btn-group btn-group-sm me-2 resource-type-buttons" role="group" aria-label="Resource type">
                         <button type="button" class="btn"
                           :class="pattern.endsWith('#ud_img') ? 'btn-info' : 'btn-outline-info'"
