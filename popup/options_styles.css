@@ -73,6 +73,18 @@ body.fullmode .pattern-list-editor {
     background: #555;
 }
 
+/* Hide only the settings document's outer scrollbar; keep scrolling functional. */
+html,
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0 !important;
+}
+
 /* Version badge styling */
 .version {
     font-size: 0.8em;
