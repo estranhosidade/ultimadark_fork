@@ -433,7 +433,12 @@ class uDarkExtended extends uDarkExtendedContentScript {
         }], // Forced overrides
       };
       if (uDark.browserInfo.Mozilla_Firefox >= 128) {
-        contentScript.js[0] = { code: `window.world_injection_available = 1;` }
+        // Use the dedicated MAIN-world registration only for the top frame.
+        // Subframes are injected from the isolated content script after it has
+        // checked embedsInheritanceBehavior and the parent frame's eligibility.
+        contentScript.js[0] = {
+          code: `if (window === window.top) window.world_injection_available = 1;`
+        };
         uDark.registerCS({
           css: [{
             code: uDark.inject_css_override_top_only
@@ -459,6 +464,7 @@ class uDarkExtended extends uDarkExtendedContentScript {
             }
           ],
           world: "MAIN",
+          allFrames: false,
         });
       }
 
