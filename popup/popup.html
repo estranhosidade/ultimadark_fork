@@ -306,14 +306,12 @@
               <tbody>
                 <template x-for="(pattern, idx) in $store.app.exclusionPatterns.split('\n').filter(p => p.trim())"
                   :key="idx">
-                  <tr :style="
-                pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
-                ? 'background: linear-gradient(135deg, #ffe066 20%, rgba(255, 224, 102, 0.1) 100%); border-left: 3px solid #ffe066;'
-                : $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
-                ? 'background: linear-gradient(135deg, var(--dark-accent-red) 20%, rgba(220, 53, 69, 0.1) 100%); border-left: 3px solid var(--dark-accent-red);'
-                : 'background: linear-gradient(135deg, var(--dark-bg-secondary) 0%, #2a2a2a 100%);'">
+                  <tr :class="{
+                'pattern-row-image-match': pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0]),
+                'pattern-row-match': !pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
+              }">
                     <td class="ps-1 pe-1" style="width:1%; white-space:nowrap;">
-                      <div class="btn-group btn-group-sm me-2" role="group" aria-label="Resource type">
+                      <div class="btn-group btn-group-sm me-2 resource-type-buttons" role="group" aria-label="Resource type">
                         <button type="button" class="btn"
                           :class="pattern.endsWith('#ud_img') ? 'btn-info' : 'btn-outline-info'"
                           @click="$store.app.editExclusionPattern(idx, pattern.split('#ud_')[0] + '#ud_img')"
@@ -353,13 +351,13 @@
                     <td class="font-monospace text-nowrap" style="min-width: 300px;">
                       <span :class="
         pattern.endsWith('#ud_img') && $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
-        ? 'fw-bold text-warning'
+        ? 'fw-bold pattern-match-label'
         : $store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])
-        ? 'fw-bold text-danger'
+        ? 'fw-bold pattern-match-label'
         : 'text-light'">
                         <i x-show="$store.app.sites[$store.app.activeSite].exclusionMatches.includes(pattern.split('#ud_')[0])"
-                          class="fas fa-circle me-2"
-                          :style="pattern.endsWith('#ud_img') ? 'color: #ffe066; font-size: 8px;' : 'color: var(--dark-accent-red); font-size: 8px;' "></i>
+                          class="fas fa-circle me-2 pattern-match-dot"
+                          :class="pattern.endsWith('#ud_img') ? 'pattern-match-dot-image' : ''"></i>
                         <span x-text="pattern.split('#ud_')[0]" class="text-nowrap"></span>
                       </span>
                     </td>
